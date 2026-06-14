@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Asamoah Nkrumah — Chief Technology Officer, ProjectX</title>
+<meta name="description" content="Portfolio of Bright Asamoah Nkrumah, Chief Technology Officer at ProjectX Web Development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-raised: #0f1424;
+    --bg-card: #11182c;
+    --line: rgba(0, 123, 255, 0.14);
+    --line-soft: rgba(255, 255, 255, 0.06);
+    --accent: #007bff;
+    --accent-soft: rgba(0, 123, 255, 0.12);
+    --text: #e7ecf7;
+    --text-dim: #93a0bd;
+    --text-faint: #5b6680;
+    --font-head: 'Sora', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-head);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* background grid + glow */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(rgba(0, 123, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 123, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .bg-glow {
+    position: fixed;
+    top: -240px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 600px;
+    background: radial-gradient(closest-side, rgba(0, 123, 255, 0.22), transparent);
+    filter: blur(40px);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ───────── NAV ───────── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(10, 14, 26, 0.7);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  /* Place your ProjectX logo file at: ./logo.png (same folder as this index.html) */
+  .brand img {'logo.png';
+    height: 30px;
+    width: auto;
+    display: block;
+  }
+
+  .brand-text {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand-text span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(0, 123, 255, 0.4), 0 8px 24px -8px rgba(0, 123, 255, 0.6);
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+
+  .nav-cta:hover {
+    box-shadow: 0 0 0 1px rgba(0, 123, 255, 0.6), 0 10px 30px -6px rgba(0, 123, 255, 0.75);
+    transform: translateY(-1px);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .nav-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+  }
+
+  /* ───────── HERO ───────── */
+  .hero {
+    padding: 120px 0 100px;
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 7px 16px;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.18);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 .accent {
+    color: var(--accent);
+    text-shadow: 0 0 36px rgba(0, 123, 255, 0.55);
+  }
+
+  .hero .role {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hero .role .pipe { color: var(--accent); }
+
+  .hero p.bio {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 540px;
+    margin-bottom: 38px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0, 123, 255, 0.45), 0 14px 36px -12px rgba(0, 123, 255, 0.65);
+    transition: transform 0.2s, box-shadow 0.25s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(0, 123, 255, 0.65), 0 18px 42px -10px rgba(0, 123, 255, 0.8);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--line);
+    background: var(--accent-soft);
+  }
+
+  /* hero portrait */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .portrait-frame {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--bg-raised), var(--bg-card));
+    box-shadow:
+      0 0 0 1px rgba(0, 123, 255, 0.08),
+      0 30px 80px -30px rgba(0, 123, 255, 0.45);
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.05) contrast(1.04);
+  }
+
+  .portrait-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(200deg, transparent 55%, rgba(0, 123, 255, 0.22) 100%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .portrait-tag {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    box-shadow: 0 16px 40px -18px rgba(0, 123, 255, 0.55);
+  }
+  .portrait-tag .badge {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ───────── SECTION SHARED ───────── */
+  section { padding: 100px 0; }
+  section:nth-of-type(even) { background: linear-gradient(180deg, transparent, rgba(0, 123, 255, 0.025) 50%, transparent); }
+
+  .section-head {
+    margin-bottom: 56px;
+    max-width: 620px;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+
+  .section-head p {
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  /* ───────── ABOUT ───────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-grid p {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .about-grid strong { color: var(--text); font-weight: 600; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--bg-card);
+    padding: 28px 24px;
+  }
+
+  .stat .num {
+    font-family: var(--font-mono);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 24px rgba(0, 123, 255, 0.45);
+    margin-bottom: 6px;
+  }
+
+  .stat .label {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  /* ───────── SKILLS ───────── */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+
+  .skill-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .skill-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 9px;
+  }
+  .skill-bar-head span:first-child { color: var(--text); font-weight: 500; }
+  .skill-bar-head span:last-child { font-family: var(--font-mono); color: var(--text-faint); font-size: 12.5px; }
+
+  .skill-track {
+    height: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #0057b8, var(--accent));
+    box-shadow: 0 0 14px rgba(0, 123, 255, 0.65);
+    width: 0%;
+    transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .skill-fill.visible { width: var(--target-width); }
+
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-content: flex-start;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--text-dim);
+    background: var(--bg-card);
+    transition: color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .tag:hover {
+    color: var(--accent);
+    border-color: rgba(0, 123, 255, 0.55);
+    transform: translateY(-2px);
+  }
+
+  /* ───────── PROJECTS ───────── */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0, 123, 255, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px -28px rgba(0, 123, 255, 0.5);
+  }
+
+  .project-thumb {
+    height: 190px;
+    position: relative;
+    background: linear-gradient(135deg, #0d1730 0%, #0a0e1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+
+  .project-thumb::before {
+    content: '';
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(closest-side, rgba(0, 123, 255, 0.3), transparent);
+    filter: blur(10px);
+    top: -80px;
+    right: -60px;
+  }
+
+  .project-thumb svg {
+    width: 56px;
+    height: 56px;
+    stroke: var(--accent);
+    filter: drop-shadow(0 0 18px rgba(0, 123, 255, 0.6));
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-index {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .project-body { padding: 26px 26px 28px; }
+
+  .project-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .project-body p {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .project-stack span {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--line);
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project-link svg { width: 14px; height: 14px; stroke: currentColor; }
+
+  /* ───────── CONTACT ───────── */
+  .contact-box {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(160deg, var(--bg-raised), var(--bg-card));
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-box::before {
+    content: '';
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(closest-side, rgba(0, 123, 255, 0.18), transparent);
+    filter: blur(20px);
+    top: -160px;
+    right: -120px;
+  }
+
+  .contact-box h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .contact-box p {
+    color: var(--text-dim);
+    font-size: 15.5px;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  }
+
+  .contact-item:hover {
+    border-color: rgba(0, 123, 255, 0.5);
+    background: var(--accent-soft);
+    transform: translateX(4px);
+  }
+
+  .contact-item .icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-item .icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--accent);
+  }
+
+  .contact-item .meta { display: flex; flex-direction: column; gap: 2px; }
+  .contact-item .meta .k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .contact-item .meta .v { font-size: 14.5px; font-weight: 500; }
+
+  /* ───────── FOOTER ───────── */
+  footer {
+    border-top: 1px solid var(--line-soft);
+    padding: 48px 0 28px;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 32px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Place your ProjectX logo file at: ./logo.png (same folder as this index.html) */
+  .footer-brand img {
+    height: 28px;
+    width: auto;
+  }
+
+  .footer-brand-text {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .footer-brand-text span { color: var(--accent); }
+
+  .footer-nav {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .footer-nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13.5px;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .footer-tagline {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    text-align: right;
+  }
+  .footer-tagline .hl { color: var(--accent); }
+
+  /* ───────── REVEAL ANIMATION ───────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ───────── RESPONSIVE ───────── */
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-raised);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 20px 32px;
+      gap: 18px;
+    }
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero-visual { order: -1; }
+    .portrait-frame { max-width: 280px; }
+    .about-grid, .skills-layout, .project-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-box { grid-template-columns: 1fr; padding: 36px 24px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 70px 0; }
+    .hero { padding: 60px 0 70px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; text-align: left; }
+    .footer-tagline { text-align: left; }
+  }
+
+  @media (max-width: 520px) {
+    .container { padding: 0 20px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="brand">
+        <!-- Place your ProjectX logo file at: ./logo.png (same folder as this index.html) -->
+        <img src="logo.png" alt="ProjectX Web Development logo" onerror="this.style.display='none'">
+        <span class="brand-text">ProjectX <span>Web Development</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Chief Technology Officer · ProjectX Web Development</div>
+          <h1>Bright Asamoah <span class="accent">Nkrumah</span></h1>
+          <div class="role">
+            <span>Systems architecture</span>
+            <span class="pipe">/</span>
+            <span>Full-stack engineering</span>
+            <span class="pipe">/</span>
+            <span>Technical leadership</span>
+          </div>
+          <p class="bio">
+            I lead the engineering direction at ProjectX Web Development — designing the systems,
+            setting the technical standards, and building the products that carry our clients'
+            businesses online. My work sits at the intersection of clean architecture, reliable
+            infrastructure, and interfaces people actually enjoy using.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">
+              View my work
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn-ghost">Contact me</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <img src="CTO.jpg" alt="Portrait of Bright Asamoah Nkrumah">
+            <div class="portrait-tag">
+              <span class="badge">CTO</span>
+              <span>ProjectX Web Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">About</div>
+        <h2>Who I am, and what I build</h2>
+        <p>A short overview of my role and approach at ProjectX.</p>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            I'm <strong>Bright Asamoah Nkrumah</strong>, Chief Technology Officer at
+            <strong>ProjectX Web Development</strong>. I oversee the technical roadmap for everything
+            we ship — from the architecture decisions made on day one of a project to the deployment
+            pipelines that keep it running long after launch.
+          </p>
+          <p>
+            At ProjectX, my role covers three things: setting the engineering standards our team
+            builds against, designing scalable systems for client products, and staying hands-on
+            with code so the technical direction is grounded in reality, not theory.
+          </p>
+          <p>
+            Outside of client work, I spend time mentoring junior developers on our team, refining
+            our internal tooling, and keeping an eye on the technologies that are worth adopting —
+            and the ones that are worth ignoring.
+          </p>
+        </div>
+        <div class="stat-grid reveal">
+          <div class="stat">
+            <div class="num">CTO</div>
+            <div class="label">Role at ProjectX Web Development</div>
+          </div>
+          <div class="stat">
+            <div class="num">USTED</div>
+            <div class="label">Based in Ghana, building remotely</div>
+          </div>
+          <div class="stat">
+            <div class="num">Full-stack</div>
+            <div class="label">Frontend to infrastructure</div>
+          </div>
+          <div class="stat">
+            <div class="num">Team-led</div>
+            <div class="label">Architecture &amp; mentorship</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Skills</div>
+        <h2>Technical toolkit</h2>
+        <p>The languages, frameworks, and tools I work with day to day.</p>
+      </div>
+      <div class="skills-layout">
+        <div class="skill-bars reveal">
+          <div>
+            <div class="skill-bar-head"><span>JavaScript / TypeScript</span><span>Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+          </div>
+          <div>
+            <div class="skill-bar-head"><span>React &amp; Front-end Architecture</span><span>Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+          <div>
+            <div class="skill-bar-head"><span>Node.js / Backend Systems</span><span>Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+          </div>
+          <div>
+            <div class="skill-bar-head"><span>Databases &amp; API Design</span><span>Proficient</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="84%"></div></div>
+          </div>
+          <div>
+            <div class="skill-bar-head"><span>Cloud &amp; Deployment (CI/CD)</span><span>Proficient</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="80%"></div></div>
+          </div>
+          <div>
+            <div class="skill-bar-head"><span>Technical Leadership</span><span>Advanced</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 18px; font-family: var(--font-mono); letter-spacing: 0.04em;">
+            // tools &amp; technologies
+          </p>
+          <div class="tag-cloud">
+            <span class="tag">JavaScript</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Agile / Scrum</span>
+            <span class="tag">System Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Projects</div>
+        <h2>Selected work</h2>
+        <p>A look at recent products built and led under ProjectX Web Development.</p>
+      </div>
+      <div class="project-grid">
+
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <span class="project-index">01</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M8 14h4"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>Client Operations Dashboard</h3>
+            <p>
+              An internal analytics and operations platform built for a logistics client —
+              real-time order tracking, role-based access, and reporting tools that replaced
+              three separate spreadsheets.
+            </p>
+            <div class="project-stack">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>PostgreSQL</span>
+              <span>Docker</span>
+            </div>
+            <a href="#contact" class="project-link">
+              Discuss this project
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <span class="project-index">02</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          </div>
+          <div class="project-body">
+            <h3>E-commerce Storefront &amp; Admin</h3>
+            <p>
+              A headless storefront with a custom admin panel for a growing retail brand —
+              built for speed on mobile, with inventory sync and an integrated payment flow.
+            </p>
+            <div class="project-stack">
+              <span>Next.js</span>
+              <span>TypeScript</span>
+              <span>MongoDB</span>
+              <span>REST API</span>
+            </div>
+            <a href="#contact" class="project-link">
+              Discuss this project
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div>
+          <h2>Let's build something solid.</h2>
+          <p>
+            Whether it's a new product, a system that needs rearchitecting, or a technical
+            partner for your team — reach out and let's talk through it.
+          </p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:BN68101@GMAIL.COM" class="contact-item">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <span class="meta">
+              <span class="k">Email</span>
+              <span class="v">BN68101@GMAIL.COM</span>
+            </span>
+          </a>
+          <a href="mailto:NKRUMAHBRIGHT870@GMAIL.COM" class="contact-item">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <span class="meta">
+              <span class="k">Email</span>
+              <span class="v">BNKRUMAHBRIGHT870@GMAIL.COM</span>
+            </span>
+          </a>
+
+           <a href="https://wa.me/+233591838194" target="_blank" rel="noopener" class="contact-item">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </span>
+            <span class="meta">
+              <span class="k">WhatsApp</span>
+              <span class="v">@Mr. Bright</span>
+            </span>
+          </a>
+          <a href="https://instagram.com/itzz.aban" target="_blank" rel="noopener" class="contact-item">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </span>
+            <span class="meta">
+              <span class="k">Instagram</span>
+              <span class="v">@itzz.aban</span>
+            </span>
+          </a>
+          <a href="#" class="contact-item">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <span class="meta">
+              <span class="k">Availability</span>
+              <span class="v">Open to select projects</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <!-- Place your ProjectX logo file at: ./logo.png (same folder as this index.html) -->
+        <img src="logo.png." alt="ProjectX Web Development logo" onerror="this.style.display='none'">
+        <span class="footer-brand-text">ProjectX <span>Web Development</span></span>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="year"></span> ProjectX Web Development. All rights reserved.</p>
+      <p class="footer-tagline">Part of the <span class="hl">ProjectX Web Development</span> team — Developed from the campus of USTED, Ghana.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function () {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+    });
+  });
+
+  document.querySelectorAll('.skill-track').forEach(function (track) {
+    var fill = track.querySelector('.skill-fill');
+    fill.style.setProperty('--target-width', fill.dataset.width);
+  });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('skill-bars')) {
+          entry.target.querySelectorAll('.skill-fill').forEach(function (fill, i) {
+            setTimeout(function () {
+              fill.classList.add('visible');
+            }, i * 90);
+          });
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
